@@ -1,0 +1,319 @@
+@import "tailwindcss";
+@import "@scholarkit/editor/tokens.css";
+@import "@scholarkit/updates/updates.css";
+@import "@scholarkit/menu/menu.css";
+@import "@scholarkit/account-menu/account-menu.css";
+@import "@scholarkit/small-app/frame.css";
+@import "@scholarkit/project-files/project-files.css";
+@import "@scholarkit/molecule-editor/molecule.css";
+/* The classes of the editor package's dialogs and dropdowns. */
+@source "../node_modules/@scholarkit/editor/src/components/Dialog.tsx";
+@source "../node_modules/@scholarkit/editor/src/components/Select.tsx";
+@source "../node_modules/@scholarkit/project-files/src";
+
+/* ---------- Molecule's color: cobalt (#3065CC) ---------- */
+:root {
+  --brand: oklch(52.9% 0.17 262);
+  --primary: oklch(52.9% 0.17 262);
+  --primary-fill: oklch(52.9% 0.17 262);
+  --primary-edge: oklch(45% 0.152 262);
+  --ring: oklch(52.9% 0.17 262);
+  --selection: oklch(92.5% 0.045 262);
+  --tint: oklch(52.9% 0.17 262);
+  --tint-foreground: oklch(45% 0.152 262);
+  --tint-soft: oklch(52.9% 0.17 262 / 10%);
+  --tint-edge: oklch(52.9% 0.17 262 / 30%);
+  --canvas: oklch(97.6% 0.003 326);
+}
+.dark {
+  --brand: oklch(76.9% 0.106 262);
+  --primary: oklch(76.9% 0.106 262);
+  --primary-fill: oklch(76.9% 0.106 262);
+  --primary-edge: color-mix(in oklab, var(--primary-fill) 80%, black);
+  --ring: oklch(76.9% 0.106 262);
+  --selection: oklch(76.9% 0.106 262 / 35%);
+  --tint: oklch(76.9% 0.106 262);
+  --tint-foreground: oklch(83.9% 0.075 262);
+  --tint-soft: oklch(76.9% 0.106 262 / 15%);
+  --tint-edge: oklch(76.9% 0.106 262 / 35%);
+  --canvas: oklch(11.5% 0.007 326);
+}
+
+/* ---------- The header ---------- */
+.bar {
+  position: relative;
+}
+.bar-home,
+.bar-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bar-home {
+  flex: none;
+}
+/* The icon keeps its own colors on dark paper. */
+.logo path {
+  fill: none;
+  stroke: #3065cc;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logo .logo-tile {
+  fill: #3065cc;
+}
+.logo .logo-page {
+  fill: #fafafa;
+}
+.bar-switch {
+  gap: 5px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.bar-switch:hover {
+  background: var(--muted);
+}
+.bar-switch span {
+  overflow: hidden;
+  max-width: 230px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-switch svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--muted-foreground);
+}
+.bar-new {
+  padding: 0 8px;
+}
+
+/* ---------- The start page ---------- */
+.start-own-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.start-own {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.start-own > button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 34px 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 13px;
+  text-align: left;
+}
+.start-own > button:first-child:hover {
+  border-color: var(--tint-edge);
+}
+.start-own > button:first-child svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--tint);
+}
+.start-own > button:first-child span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.start-close {
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  place-items: center;
+  opacity: 0;
+}
+.start-close:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.start-close svg {
+  width: 14px;
+  height: 14px;
+}
+.start-own:hover .start-close,
+.start-close:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .start-close {
+    opacity: 1;
+  }
+}
+.start-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 22px 0 0 -8px;
+}
+
+/* ---------- Export ---------- */
+.molecule-export-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 346px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 14px;
+}
+.molecule-export figure {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+/* Paper is white, on dark pages too. */
+.molecule-paper {
+  display: grid;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  place-items: center;
+}
+.molecule-paper img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 340px;
+}
+.molecule-export figcaption {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-align: center;
+}
+.molecule-export-what {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  font-size: 13px;
+}
+.molecule-export-what p {
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.molecule-export-what code {
+  display: block;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.molecule-keep {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+.molecule-keep input {
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  accent-color: var(--tint);
+}
+.molecule-keep b {
+  display: block;
+  font-weight: 500;
+}
+.molecule-keep small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.molecule-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-self: end;
+}
+
+/* ---------- Which project a drawing is in ---------- */
+.bar-saved {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+}
+.bar-saved svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.bar-saved span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-saved:hover {
+  color: var(--foreground);
+}
+
+@media (max-width: 1180px) {
+  .bar .button:not(.is-quiet) {
+    width: 32px;
+    padding: 0;
+  }
+  .bar .button:not(.is-quiet) span {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .bar .bar-new {
+    width: 32px;
+    padding: 0;
+  }
+  .bar .bar-new span,
+  .bar-saved span {
+    display: none;
+  }
+  .molecule-export-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .bar-home,
+  .bar .bar-new,
+  .bar-link,
+  .bar-slash {
+    display: none;
+  }
+  .bar {
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .bar-switch span {
+    max-width: 90px;
+  }
+  .molecule-paper img {
+    max-height: 220px;
+  }
+}
