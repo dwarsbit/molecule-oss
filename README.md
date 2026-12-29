@@ -57,7 +57,7 @@ website and the other apps don't show it yet.
 
 ## The Scholarkit apps
 
-Molecule comes next to nine other open-source apps for students and academics.
+Molecule comes next to eleven other open-source apps for students and academics.
 
 | App                                         | What it's for                                                   | Source code                                              |
 | ------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------- |
